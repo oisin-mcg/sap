@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title || "Insecure Forum" %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Insecure Forum</h1>
+    <nav>
+      <a href="/">Home</a> |
+      <a href="/search">Search</a> |
+      <a href="/dom-xss">DOM XSS Demo</a> |
+      <% if (user) { %>
+        <span>Logged in as <%= user.username %></span> |
+        <a href="/new">New Post</a> |
+        <a href="/logout">Logout</a>
+      <% } else { %>
+        <a href="/login">Login</a> |
+        <a href="/register">Register</a>
+      <% } %>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <%- body %>
+  </main>
+</body>
+</html>

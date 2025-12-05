@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secure Forum - Home</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Secure Forum</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/search">Search</a>
+      <a href="/dom-xss">DOM XSS Demo (Secure)</a>
+
+      <% if (user) { %>
+        <a href="/new">New Thread</a>
+        <span>Logged in as <strong><%= user.username %></strong></span>
+        <a href="/logout">Logout</a>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </nav>
+    <hr>
+  </header>
+
+
+  <div class="container">
+    <h2>All Threads</h2>
+
+    <% if (posts.length === 0) { %>
+      <p>No posts yet.</p>
+    <% } %>
+
+    <% posts.forEach(function(post) { %>
+      <article>
+        <h3><a href="/post/<%= post.id %>"><%= post.title %></a></h3>
+        <p>
+          By <%= post.username || 'Unknown' %> on <%= post.created_at %>
+        </p>
+        <div>
+          <!-- secure version so content is escape and xss payloads will render as text -->
+          <%= post.content %>
+        </div>
+
+        <% if (user && user.id === post.user_id) { %>
+          <!-- secure delete uses POST and CSRF and checks ownership server side -->
+          <form method="POST" action="/post/<%= post.id %>/delete" style="margin-top:10px;">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit">Delete thread</button>
+          </form>
+        <% } %>
+      </article>
+    <% }); %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secure Forum - New Thread</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/search">Search</a>
+    <a href="/dom-xss">DOM XSS Demo (Secure)</a>
+
+    <% if (user) { %>
+      <span>Logged in as <strong><%= user.username %></strong></span>
+      <a href="/logout">Logout</a>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </nav>
+
+  <div class="container">
+    <h2>Create a new thread</h2>
+
+    <% if (error) { %>
+      <p style="color:red;"><%= error %></p>
+    <% } %>
+
+    <form method="POST" action="/new">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label for="title">Title</label><br>
+      <input type="text" id="title" name="title" required><br>
+
+      <label for="content">Content</label><br>
+      <textarea id="content" name="content" rows="8" cols="60" required></textarea><br>
+
+      <button type="submit">Create thread</button>
+    </form>
+  </div>
+</body>
+</html>
