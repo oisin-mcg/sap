@@ -1,0 +1,18 @@
+<%-
+  include('layout', {
+    title: 'DOM XSS Demo',
+    user: null,
+    body: `
+      <h2>DOM-based XSS Demo</h2>
+      <p>
+        This page reads the msg parameter from the URL
+        and injects it into the page using innerHTML.
+      </p>
+      <p>Example: <code>/dom-xss?msg=&lt;img src=x onerror=alert('dom')&gt;</code></p>
+
+      <div id="dom-msg"></div>
+
+      <script src="/dom-xss.js"></script>
+    `
+  })
+%>

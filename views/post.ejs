@@ -1,0 +1,54 @@
+<%-
+  include('layout', {
+    title: post.title,
+    user: user,
+    body: `
+      <article>
+        <h2>${post.title}</h2>
+        <p>
+          By ${post.username || 'Unknown'} on ${post.created_at}
+          ${user && user.id === post.user_id ? ` | <a href="/post/${post.id}/delete">Delete thread (insecure)</a>` : ''}
+        </p>
+        <div>
+          <!-- Stored XSS post content is rendered unescaped -->
+          ${post.content}
+        </div>
+      </article>
+
+      <section>
+        <h3>Comments</h3>
+        ${comments && comments.length === 0 ? '<p>No comments yet.</p>' : ''}
+
+        ${comments && comments.length > 0 ? comments.map(c => `
+          <div class="comment">
+            <p><strong>${c.username || 'Unknown'}</strong> on ${c.created_at}</p>
+            <div>
+              <!-- Stored XSS comment content is also rendered unescaped -->
+              ${c.content}
+            </div>
+            <p>
+              <!-- any logged in users can delete any comment from any other user (this is insecure)  -->
+              <a href="/comment/${c.id}/delete">Delete comment (insecure)</a>
+            </p>
+            <hr>
+          </div>
+        `).join('') : ''}
+      </section>
+
+      ${user ? `
+        <section>
+          <h4>Add a comment</h4>
+          <form method="POST" action="/post/${post.id}/comment">
+            <textarea name="content" rows="4" cols="60" required></textarea><br>
+            <button type="submit">Post comment</button>
+          </form>
+          <p>You cab put HTML/JS in comments, this page demonstrates stored XSS in many places to demo the vunrebilites.</p>
+        </section>
+      ` : `
+        <p><a href="/login">Log in</a> to add a comment.</p>
+      `}
+
+      <p><a href="/">Back to home</a></p>
+    `
+  })
+%>

@@ -1,0 +1,92 @@
+/* basic sytlesheet */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+h1, h2, h3, h4 {
+    margin-top: 0;
+}
+
+a {
+    color: #2a4b8d;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+nav {
+    background: #f2f2f2;
+    border-bottom: 1px solid #ccc;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 0 15px;
+}
+
+
+article, .comment {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+.comment {
+    background: #fcfcfc;
+}
+
+.comment p {
+    margin: 5px 0;
+}
+
+form {
+    margin-top: 15px;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+button, input[type="submit"] {
+    background-color: #2a4b8d;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #1f3664;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+}

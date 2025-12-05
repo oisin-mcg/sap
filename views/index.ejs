@@ -1,0 +1,26 @@
+<%-
+  include('layout', {
+    title: 'Home',
+    user: user,
+    body: `
+      <h2>All Posts</h2>
+
+      ${posts.length === 0 ? '<p>No posts yet.</p>' : ''}
+
+      ${posts.map(p => `
+        <article>
+          <h3><a href="/post/${p.id}">${p.title}</a></h3>
+          <p>
+            By ${p.username || 'Unknown'} on ${p.created_at}
+            ${user && user.id === p.user_id ? ` | <a href="/post/${p.id}/delete">Delete thread (insecure)</a>` : ''}
+          </p>
+          <div>
+            <!-- Stored XSS content is rendered unescaped -->
+            ${p.content}
+          </div>
+          <hr>
+        </article>
+      `).join('')}
+    `
+  })
+%>

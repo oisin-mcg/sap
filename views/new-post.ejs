@@ -1,0 +1,22 @@
+<%-
+  include('layout', {
+    title: 'New Post',
+    user: user,
+    body: `
+      <h2>Create New Post</h2>
+      ${error ? `<p style="color:red;">${error}</p>` : ''}
+      <form method="POST" action="/new">
+        <div>
+          <label>Title:</label>
+          <input type="text" name="title" required>
+        </div>
+        <div>
+          <label>Content (HTML allowed):</label><br>
+          <textarea name="content" rows="6" cols="60" required></textarea>
+        </div>
+        <button type="submit">Publish</button>
+      </form>
+      <p> New Post</p>
+    `
+  })
+%>

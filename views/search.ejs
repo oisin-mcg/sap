@@ -1,0 +1,26 @@
+<%-
+  include('layout', {
+    title: 'Search',
+    user: null,
+    body: `
+      <h2>Search Posts</h2>
+      <form method="GET" action="/search">
+        <input type="text" name="q" value="${q || ''}" placeholder="Search term">
+        <button type="submit">Search</button>
+      </form>
+
+      ${q ? `
+        <p>Showing results for: <span>${q}</span></p>
+      ` : '<p>Enter a query to search.</p>'}
+
+      ${results && results.length > 0 ? results.map(p => `
+        <article>
+          <h3><a href="/post/${p.id}">${p.title}</a></h3>
+          <p>By ${p.username || 'Unknown'} on ${p.created_at}</p>
+          <div>${p.content}</div>
+          <hr>
+        </article>
+      `).join('') : (q ? '<p>No results.</p>' : '')}
+    `
+  })
+%>
